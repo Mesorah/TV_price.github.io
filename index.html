@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preços do Açougue</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 4vh 5vw;
+    background: #7a0c0c;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 5vh;
+    cursor: none;
+  }
+  h1 {
+    margin: 0 0 3vh;
+    text-align: center;
+    color: #ffd400;
+    font-size: 8vh;
+  }
+  .pagina { display: none; }
+  .pagina.ativa { display: block; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 2vh 0; border-bottom: 1px solid rgba(255,255,255,0.35); }
+  .preco { text-align: right; color: #ffd400; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>AÇOUGUE</h1>
+
+<div class="pagina ativa">
+  <table>
+    <tr><td>Peito de Frango</td><td class="preco">R$ 16,90/kg</td></tr>
+    <tr><td>Coxa e Sobrecoxa</td><td class="preco">R$ 11,90/kg</td></tr>
+    <tr><td>Linguiça Toscana</td><td class="preco">R$ 22,90/kg</td></tr>
+    <tr><td>Carne Moída</td><td class="preco">R$ 34,90/kg</td></tr>
+    <tr><td>Acém</td><td class="preco">R$ 31,90/kg</td></tr>
+    <tr><td>Costela Bovina</td><td class="preco">R$ 27,90/kg</td></tr>
+  </table>
+</div>
+
+<div class="pagina">
+  <table>
+    <tr><td>Picanha</td><td class="preco">R$ 79,90/kg</td></tr>
+    <tr><td>Alcatra</td><td class="preco">R$ 49,90/kg</td></tr>
+    <tr><td>Fraldinha</td><td class="preco">R$ 44,90/kg</td></tr>
+    <tr><td>Costelinha Suína</td><td class="preco">R$ 25,90/kg</td></tr>
+    <tr><td>Bisteca Suína</td><td class="preco">R$ 19,90/kg</td></tr>
+    <tr><td>Panceta</td><td class="preco">R$ 28,90/kg</td></tr>
+  </table>
+</div>
+
+<script>
+  var paginas = document.querySelectorAll(".pagina");
+  var atual = 0;
+  setInterval(function () {
+    paginas[atual].classList.remove("ativa");
+    atual = (atual + 1) % paginas.length;
+    paginas[atual].classList.add("ativa");
+  }, 6000);
+</script>
+</body>
+</html>
